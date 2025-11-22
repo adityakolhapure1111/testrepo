@@ -1,0 +1,11 @@
+$Path = "C:\Program Files (x86)\Google\Update"
+
+# Check if the directory exists
+if (Test-Path $Path) {
+    # Remove all files within the directory
+    Get-ChildItem -Path $Path -File | Remove-Item -Force -Recurse
+
+    Write-Host "Files in '$Path' have been cleared."
+} else {
+    Write-Host "The directory '$Path' does not exist."
+}
